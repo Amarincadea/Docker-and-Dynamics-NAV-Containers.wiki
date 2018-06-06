@@ -5,34 +5,25 @@
 *Hint:How to get status of docker*
 
 ```
-#!python
-
 get-service docker
 ```
 **If docker service is not running, please run below command**
 
 ```
-#!python
-
 start-service docker
 ```
-
 
 # Steps to create,run 'microsoft/dynamics-nav' image in docker container #
 
 * Pull micosoft/dynamics-nav using below command
 
 ```
-#!python
-
 docker pull microsoft/dynamics-nav
 ```
 
 * Running micosoft/Dynamics-nav image in docker container
 
 ```
-#!python
-
 docker run containerName-here
 ```
 
@@ -41,16 +32,12 @@ docker run containerName-here
 1) Now, a common beginner mistake, if you try to run the micosoft/Dynamics-navContainer on a full Windows 2016 Server, you get:
 
 ```
-#!python
-
 Error response from daemon: container 379f187cf37ff65df4ffbc4cc2dc98441a7e932443f155596f17f4e066c1585c encountered an error during CreateContainer failed in Win32: The operating system of the container does not match the operating system of the host.
 (0xc0370101) extra info:{"SystemType":"Container","Name":"379f187cf37ff65df4ffbc4cc2dc98441a7e932443f155596f17f4e066c1585c","Owner":"docker","IsDummy":false,"VolumePath":"\\\\?\\Volume{4d073ac2-946711e6ae0a005056836799}","IgnoreFlushesDuringBoot":true,"LayerFolderPath":"C:\\ProgramData\\docker\\windowsfilter\\379f187cf37ff65df4ffbc4cc2dc98441a7e932443f155596f17f4e066c1585c","Layers"[{"ID":"115df3f3089b5f51ba901cf50b70e57a","Path":"C:\\ProgramData\\docker\\windowsfilter\\15d854d2cf0ddc892b511b920988221ff68e683df8c71c858d72fe151117b027"}],"HostName":"379f187cf37f","MappedDirectories":[],"SandboxPath":"","HvPartition":false,"EndpointList":["5f95dbcb-2bcc-44e8-a13d-2a91b97ec0ac"],"HvRuntime":null,"Servicing":false}.
 ```
 2) The second common mistake is that, if you don't have the Hyper-V feature installed and try to install a Hyper-V Container, you'll get the following error:
 
 ```
-#!python
-
 Error response from daemon: container cd93f27118a2e80964e4162b8d107a39fd78b7c0de3e2f
 6e5377c4f998118c36 encountered an error during CreateContainer failed in Win32: No hypervisor is present on this system.
 (0xc0351000) extra info: {"SystemType":"Container","Name":"cd93f27118a2e80964e4162b8d107a39fd78b7c0de3e2f6e5377c4f998118c36","Owner":"docker","IsDummy":false,"VolumePath":"","IgnoreFlushesDuringBoot":true,"LayerFolderPath":"C:\\ProgramData\\docker\\windowsfilter\\cd93f27118a2e80964e4162b8d107a39fd78b7c0de3e2f6e5377c4f998118c36","Layers":[{"ID":"115df3f3-089b-5f51ba901cf50b70e57a","Path":"C:\\ProgramData\\docker\\windowsfilter\\15d854d2cf0ddc892b511b920988221ff68e683df8c71c858d72fe151117b027"}],"HostName":"cd93f27118a2","MappedDirectories"[],"SandboxPath":"C:\\ProgramData\\docker\\windowsfilter","HvPartition":true,"EndpointList"["977f140941694fb786ff4abb20316975"],"HvRuntime"{"ImagePath":"C:\\ProgramData\\docker\\windowsfilter\\15d854d2cf0ddc892b511b920988221ff68e683df8c71c858d72fe151117b027\\UtilityVM"},"Servicing":false}.
@@ -68,15 +55,11 @@ Error response from daemon: container cd93f27118a2e80964e4162b8d107a39fd78b7c0de
 ### Docker Command to run Dynamics Navision Application as Hyper-V Container ###
 
 ```
-#!python
-
 docker run --isolation=hyperv -m 3G -e ACCEPT_EULA=Y microsoft/dynamics-nav
 ```
 *Output*
 
 ```
-#!python
-
 Initializing...
 Starting Container
 Hostname is 069f447117f3
@@ -115,8 +98,6 @@ Ready for connections!
 
 
 ```
-#!python
-
 https://069f447117f3/nav/
 ```
 
